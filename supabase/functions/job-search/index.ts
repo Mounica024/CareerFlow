@@ -295,6 +295,51 @@ Deno.serve(async (req: Request) => {
       return true;
     });
 
+    // Scam filter: reject fraudulent listings that solicit payment or direct
+    // contact for job placement. Targets "backdoor process" and similar fraud
+    // indicators combined with phone/WhatsApp contact details — not phone
+    // numbers alone, which appear in many legitimate job descriptions.
+    filteredJobs = filteredJobs.filter((j) => {
+      if (!j.description) return true;
+      const d = j.description.toLowerCase();
+      const fraudPhrases = ["backdoor process", "backdoor entry", "pay for job", "payment for job", "paid job assistance"];
+      const hasFraudPhrase = fraudPhrases.some((p) => d.includes(p));
+      const hasContactSolicitation = /(?:contact|call|whatsapp|reach)\s+(?:me|us)?\s*(?:at|on|:)?\s*[\d\s\-\+\(\)]{10,}/i.test(j.description)
+        || /whatsapp\s*[\d\s\-\+]{10,}/i.test(j.description);
+      if (hasFraudPhrase || hasContactSolicitation) return false;
+      return true;
+    });
+
+    // Fuzzy deduplication: Adzuna often returns the same job under slightly
+    // different company names (e.g. "Kidde-Fenwal" vs "KiddeFenwal", "Microsoft
+    // Corporation" vs "Microsoft"). Normalize company + title and keep only the
+    // newest posting per normalized pair.
+    const normalizeCompany = (c: string) =>
+      c.toLowerCase()
+        .replace(/[\-\._,&]/g, " ")
+        .replace(/\b(corporation|corp|pte ltd|pvt ltd|private limited|ltd|limited|inc|llc|technologies|technology|solutions|services|enterprises|group|global|center|centre)\b/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/\s/g, "");
+    const normalizeTitle = (t: string) =>
+      t.toLowerCase().replace(/[\-\._,&]/g, " ").replace(/\s+/g, " ").trim();
+
+    const dedupMap = new Map<string, typeof filteredJobs[number]>();
+    for (const job of filteredJobs) {
+      const key = `${normalizeTitle(job.title)}|${normalizeCompany(job.company)}`;
+      const existing = dedupMap.get(key);
+      if (!existing) {
+        dedupMap.set(key, job);
+      } else {
+        const existingDate = existing.posted_at ? new Date(existing.posted_at).getTime() : 0;
+        const jobDate = job.posted_at ? new Date(job.posted_at).getTime() : 0;
+        if (jobDate > existingDate) {
+          dedupMap.set(key, job);
+        }
+      }
+    }
+    filteredJobs = Array.from(dedupMap.values());
+
     const result = {
       jobs: filteredJobs,
       total: filteredJobs.length,

@@ -217,7 +217,7 @@ Deno.serve(async (req: Request) => {
         application_url: applyUrl,
         job_source: "Ashby",
         source_type: "company_careers",
-        source_url: p.externalUrl || applyUrl,
+        source_url: p.externalUrl || (applyUrl && applyUrl.endsWith("/application") ? applyUrl.slice(0, -"/application".length) : applyUrl),
         posted_at: postedAt,
         salary_range: salaryRange,
       };

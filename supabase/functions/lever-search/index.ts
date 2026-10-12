@@ -259,6 +259,16 @@ Deno.serve(async (req: Request) => {
       return true;
     });
 
+    // Stale job filter: exclude postings older than 180 days when a valid
+    // posting date is available. Jobs with missing or invalid dates are kept.
+    const staleCutoff = Date.now() - 180 * 24 * 60 * 60 * 1000;
+    resultJobs = resultJobs.filter((j) => {
+      if (!j.posted_at) return true;
+      const d = new Date(j.posted_at).getTime();
+      if (isNaN(d)) return true;
+      return d >= staleCutoff;
+    });
+
     // Sort
     if (body.sort === "latest") {
       resultJobs.sort((a, b) => {
