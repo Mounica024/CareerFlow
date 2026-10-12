@@ -96,8 +96,8 @@ export function ApplicationsPage() {
         action={
           applications.length > 0 && (
             <div className="flex rounded-lg border border-slate-200 bg-white p-0.5">
-              <button onClick={() => setView('board')} className={`rounded-md px-3 py-1.5 text-sm font-medium transition-all ${view === 'board' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:text-slate-900'}`}>Board</button>
-              <button onClick={() => setView('list')} className={`rounded-md px-3 py-1.5 text-sm font-medium transition-all ${view === 'list' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:text-slate-900'}`}>List</button>
+              <button onClick={() => setView('board')} className={`rounded-md px-3 py-1.5 text-sm font-medium transition-all ${view === 'board' ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-slate-600 hover:text-slate-900'}`}>Board</button>
+              <button onClick={() => setView('list')} className={`rounded-md px-3 py-1.5 text-sm font-medium transition-all ${view === 'list' ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-slate-600 hover:text-slate-900'}`}>List</button>
             </div>
           )
         }
@@ -180,7 +180,7 @@ export function ApplicationsPage() {
               <p className="text-sm text-slate-500">{selectedApp.job_data.company}</p>
               <button
                 onClick={() => openJobDetails(selectedApp)}
-                className="mt-2 text-sm text-brand-600 hover:text-brand-700 font-medium"
+                className="mt-2 text-sm text-brand-700 hover:text-brand-900 font-medium"
               >
                 View full job details
               </button>
@@ -226,7 +226,7 @@ export function ApplicationsPage() {
                   {events.map((event, i) => (
                     <div key={event.id} className="flex gap-3">
                       <div className="flex flex-col items-center">
-                        <div className={`h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-brand-500' : 'bg-slate-300'}`} />
+                        <div className={`h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-brand-900' : 'bg-slate-300'}`} />
                         {i < events.length - 1 && <div className="w-px flex-1 bg-slate-200" />}
                       </div>
                       <div className="pb-3">

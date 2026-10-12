@@ -127,7 +127,7 @@ export function ProfilePage() {
         <div className="card p-5">
           <h3 className="font-semibold text-slate-900 mb-2">Resume</h3>
           {profile.resume_url ? (
-            <a href={profile.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-600 hover:text-brand-700 font-medium flex items-center gap-1.5">
+            <a href={profile.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-700 hover:text-brand-900 font-medium flex items-center gap-1.5">
               <Upload className="h-4 w-4" /> View resume
             </a>
           ) : <p className="text-sm text-slate-400">No resume link added yet.</p>}

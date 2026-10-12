@@ -86,7 +86,7 @@ export function SavedJobsPage() {
             <div key={app.id} className="relative">
               <button
                 onClick={() => handleTrack(app)}
-                className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-all hover:border-brand-200 hover:text-brand-700"
+                className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-all hover:border-brand-300 hover:text-brand-900"
               >
                 <ClipboardCheck className="h-3.5 w-3.5" />
                 Move to Applied

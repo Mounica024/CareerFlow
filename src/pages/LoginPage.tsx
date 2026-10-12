@@ -29,10 +29,10 @@ export function LoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-900 text-white">
             <Briefcase className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-slate-900">CareerFlow</span>
+          <span className="text-lg font-bold tracking-tight text-brand-900">CareerFlow</span>
         </Link>
 
         <div className="card p-6">
@@ -77,10 +77,10 @@ export function LoginPage() {
           </form>
 
           <div className="mt-4 flex items-center justify-between text-sm">
-            <Link to="/forgot-password" className="text-brand-600 hover:text-brand-700 font-medium flex items-center gap-1">
+            <Link to="/forgot-password" className="text-brand-700 hover:text-brand-900 font-medium flex items-center gap-1">
               <ArrowLeft className="h-3 w-3" /> Forgot password?
             </Link>
-            <Link to="/signup" className="text-brand-600 hover:text-brand-700 font-medium">
+            <Link to="/signup" className="text-brand-700 hover:text-brand-900 font-medium">
               Create account
             </Link>
           </div>

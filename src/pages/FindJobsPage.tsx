@@ -327,7 +327,7 @@ export function FindJobsPage() {
         !searched && (
           <div className="card mb-6 border-brand-200 bg-brand-50/50 p-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-900">
                 <Search className="h-5 w-5" />
               </div>
               <div>
@@ -368,7 +368,7 @@ export function FindJobsPage() {
               onClick={() => handleQuickFilter(qf.key)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
                 activeQuickFilter === qf.key
-                  ? 'border-brand-300 bg-brand-50 text-brand-700'
+                  ? 'border-brand-300 bg-brand-50 text-brand-900'
                   : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
@@ -380,7 +380,7 @@ export function FindJobsPage() {
 
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors flex items-center gap-1.5"
+          className="mt-3 text-sm font-medium text-brand-700 hover:text-brand-900 transition-colors flex items-center gap-1.5"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           {showFilters ? 'Hide filters' : 'Refine your search (optional)'}

@@ -40,10 +40,10 @@ export function SignupPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-900 text-white">
             <Briefcase className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-slate-900">CareerFlow</span>
+          <span className="text-lg font-bold tracking-tight text-brand-900">CareerFlow</span>
         </Link>
 
         <div className="card p-6">
@@ -98,7 +98,7 @@ export function SignupPage() {
 
           <p className="mt-4 text-center text-sm text-slate-500">
             Already have an account?{' '}
-            <Link to="/login" className="text-brand-600 hover:text-brand-700 font-medium">
+            <Link to="/login" className="text-brand-700 hover:text-brand-900 font-medium">
               Sign in
             </Link>
           </p>

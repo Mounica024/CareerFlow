@@ -198,7 +198,7 @@ export function PreparationPage() {
           <p className="text-xs text-slate-500">In progress</p>
         </div>
         <div className="card p-4">
-          <p className="text-2xl font-bold text-emerald-600">{completedCount}</p>
+          <p className="text-2xl font-bold text-brand-700">{completedCount}</p>
           <p className="text-xs text-slate-500">Completed</p>
         </div>
       </div>
@@ -207,7 +207,7 @@ export function PreparationPage() {
       {jobRecommendations.length > 0 && (
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
-            <Target className="h-5 w-5 text-brand-600" />
+            <Target className="h-5 w-5 text-brand-900" />
             <h2 className="text-lg font-semibold text-slate-900">Recommended from Your Jobs</h2>
           </div>
           <p className="text-sm text-slate-500 mb-4">
@@ -251,7 +251,7 @@ export function PreparationPage() {
 
                   <div className="mt-3 flex items-center gap-2 text-xs">
                     <span className={`font-medium ${
-                      status === 'completed' ? 'text-emerald-600' :
+                      status === 'completed' ? 'text-brand-700' :
                       status === 'practice' ? 'text-blue-600' :
                       status === 'learning' ? 'text-amber-600' : 'text-slate-400'
                     }`}>
@@ -294,7 +294,7 @@ export function PreparationPage() {
       {generalRecommendations.length > 0 && (
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
-            <MessageSquare className="h-5 w-5 text-brand-600" />
+            <MessageSquare className="h-5 w-5 text-brand-900" />
             <h2 className="text-lg font-semibold text-slate-900">General Interview Preparation</h2>
           </div>
           <p className="text-sm text-slate-500 mb-4">
@@ -322,7 +322,7 @@ export function PreparationPage() {
 
                   <div className="mt-3 flex items-center gap-2 text-xs">
                     <span className={`font-medium ${
-                      status === 'completed' ? 'text-emerald-600' :
+                      status === 'completed' ? 'text-brand-700' :
                       status === 'practice' ? 'text-blue-600' :
                       status === 'learning' ? 'text-amber-600' : 'text-slate-400'
                     }`}>
@@ -394,7 +394,7 @@ export function PreparationPage() {
       {progress.length > 0 && (
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
-            <BookOpen className="h-5 w-5 text-brand-600" />
+            <BookOpen className="h-5 w-5 text-brand-900" />
             <h2 className="text-lg font-semibold text-slate-900">My Preparation</h2>
           </div>
           <div className="space-y-2">
@@ -411,7 +411,7 @@ export function PreparationPage() {
                 <div key={item.id} className="card p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3 min-w-0">
                     {status === 'completed' ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-brand-600 shrink-0" />
                     ) : status === 'not_started' ? (
                       <Circle className="h-5 w-5 text-slate-300 shrink-0" />
                     ) : (
@@ -420,7 +420,7 @@ export function PreparationPage() {
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900 capitalize truncate">{item.topic}</p>
                       <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5">
-                        <span className={status === 'completed' ? 'text-emerald-600 font-medium' : status === 'not_started' ? 'text-slate-400' : 'text-amber-600 font-medium'}>
+                        <span className={status === 'completed' ? 'text-brand-700 font-medium' : status === 'not_started' ? 'text-slate-400' : 'text-amber-600 font-medium'}>
                           {statusLabel(status)}
                         </span>
                         {content && (
@@ -436,7 +436,7 @@ export function PreparationPage() {
                   </div>
                   <button
                     onClick={() => startPreparation(item.topic, item.category, item.job_id || undefined)}
-                    className="text-sm text-brand-600 font-medium hover:text-brand-700 shrink-0"
+                    className="text-sm text-brand-700 font-medium hover:text-brand-900 shrink-0"
                   >
                     {status === 'not_started' ? 'Start' : 'Open'} →
                   </button>
@@ -674,7 +674,7 @@ function PreparationWorkspace({
       {/* Job context */}
       {jobContext && (
         <div className="mb-4 rounded-lg bg-brand-50 border border-brand-100 p-3">
-          <p className="text-xs font-medium text-brand-700">Preparing for a tracked job</p>
+          <p className="text-xs font-medium text-brand-900">Preparing for a tracked job</p>
           <p className="text-sm text-slate-600 mt-0.5">{jobContext}</p>
         </div>
       )}
@@ -696,7 +696,7 @@ function PreparationWorkspace({
             onClick={() => setTab(t.key)}
             className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors ${
               tab === t.key
-                ? 'border-brand-600 text-brand-600'
+                ? 'border-brand-900 text-brand-900'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -727,7 +727,7 @@ function PreparationWorkspace({
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {isCompleted ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />
                         ) : (
                           <Circle className="h-4 w-4 text-slate-300 shrink-0" />
                         )}
@@ -801,7 +801,7 @@ function PreparationWorkspace({
                         >
                           <span className="font-medium text-slate-700">{String.fromCharCode(65 + j)}.</span>{' '}
                           <span className="text-slate-600">{opt}</span>
-                          {answered && isCorrectOption && <CheckCircle2 className="inline h-4 w-4 text-emerald-500 ml-2" />}
+                          {answered && isCorrectOption && <CheckCircle2 className="inline h-4 w-4 text-brand-600 ml-2" />}
                         </button>
                       );
                     })}
@@ -833,7 +833,7 @@ function PreparationWorkspace({
                 <div key={i} className="rounded-lg border border-slate-200 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-sm font-medium text-slate-900">{q.question}</p>
-                    {practiced && <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />}
+                    {practiced && <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />}
                   </div>
                   <div className="mt-3 rounded-lg bg-slate-50 p-3">
                     <p className="text-xs font-medium text-slate-500 mb-1">Suggested answer:</p>
@@ -843,7 +843,7 @@ function PreparationWorkspace({
                     <p className="text-xs font-medium text-slate-500">Key points to mention:</p>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {q.keyPoints.map((pt, j) => (
-                        <span key={j} className="rounded bg-brand-50 px-2 py-0.5 text-xs text-brand-700">{pt}</span>
+                        <span key={j} className="rounded bg-brand-50 px-2 py-0.5 text-xs text-brand-900">{pt}</span>
                       ))}
                     </div>
                   </div>
@@ -855,7 +855,7 @@ function PreparationWorkspace({
                   {!practiced && (
                     <button
                       onClick={() => markInterviewPracticed(i)}
-                      className="mt-3 text-xs font-medium text-brand-600 hover:text-brand-700"
+                      className="mt-3 text-xs font-medium text-brand-700 hover:text-brand-900"
                     >
                       Mark as practiced
                     </button>
@@ -878,7 +878,7 @@ function PreparationWorkspace({
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-medium text-slate-900">Progress Summary</h3>
               <span className={`text-sm font-medium ${
-                overallStatus === 'completed' ? 'text-emerald-600' :
+                overallStatus === 'completed' ? 'text-brand-700' :
                 overallStatus === 'practice' ? 'text-blue-600' :
                 overallStatus === 'learning' ? 'text-amber-600' : 'text-slate-400'
               }`}>
@@ -899,7 +899,7 @@ function PreparationWorkspace({
           {overallStatus === 'completed' && (
             <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                <CheckCircle2 className="h-5 w-5 text-brand-700" />
                 <p className="font-medium text-emerald-700">Preparation Completed</p>
               </div>
               <p className="mt-1 text-sm text-slate-600">
@@ -933,7 +933,7 @@ function ProgressBar({ label, current, total }: { label: string; current: number
       </div>
       <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all ${pct === 100 ? 'bg-emerald-500' : pct > 0 ? 'bg-brand-500' : 'bg-slate-200'}`}
+          className={`h-full rounded-full transition-all ${pct === 100 ? 'bg-brand-900' : pct > 0 ? 'bg-brand-700' : 'bg-slate-200'}`}
           style={{ width: `${pct}%` }}
         />
       </div>

@@ -1,7 +1,7 @@
 import { Bookmark, BookmarkCheck, ExternalLink, MapPin, Building2, Clock, DollarSign, Calendar, ClipboardCheck, Loader2, Globe } from 'lucide-react';
 import type { Job, JobMatchResult, SourceType } from '@/types';
 import { MatchBadge, EmploymentTypeBadge, WorkArrangementBadge, ExperienceLevelBadge } from '@/components/Badges';
-import { normalizeCompany, formatJobDate, cleanDescription, formatRelativeDate, getApplyUrl, getSourceUrl, isValidUrl } from '@/lib/jobUtils';
+import { normalizeCompany, formatJobDate, cleanDescription, formatRelativeDate, getApplyUrl, getSourceUrl } from '@/lib/jobUtils';
 
 const SOURCE_TYPE_LABELS: Record<SourceType, string> = {
   government: 'Government / Public',
@@ -11,21 +11,12 @@ const SOURCE_TYPE_LABELS: Record<SourceType, string> = {
   unverified: 'Unverified / Unknown',
 };
 
-const SOURCE_TYPE_ICONS: Record<SourceType, typeof Globe> = {
-  government: Globe,
-  company_careers: Globe,
-  recognized_platform: Globe,
-  job_aggregator: Globe,
-  unverified: Globe,
-};
-
 function SourceBadge({ job }: { job: Job }) {
   const sourceType: SourceType = job.source_type || 'unverified';
   const label = SOURCE_TYPE_LABELS[sourceType];
-  const Icon = SOURCE_TYPE_ICONS[sourceType];
   return (
     <span className="inline-flex items-center gap-1 text-xs text-slate-400" title={`Source: ${job.job_source} — ${label}`}>
-      <Icon className="h-3 w-3" />
+      <Globe className="h-3 w-3" />
       {label} · {job.job_source}
     </span>
   );
@@ -55,11 +46,10 @@ export function JobCard({
   showMatch?: boolean;
 }) {
   const applyUrl = getApplyUrl(job);
-  const sourceUrl = getSourceUrl(job);
   const description = cleanDescription(job.description);
 
   return (
-    <div className="card p-5 transition-all hover:shadow-md animate-slide-up">
+    <div className="card p-5 transition-all duration-200 hover:shadow-card-hover animate-slide-up flex flex-col">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400 border border-slate-200">
@@ -75,12 +65,12 @@ export function JobCard({
           </div>
         </div>
         {onSave && !isSaved && (
-          <button onClick={onSave} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors" title="Save job">
+          <button onClick={onSave} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-brand-900 transition-colors" title="Save job">
             <Bookmark className="h-5 w-5" />
           </button>
         )}
         {onRemove && isSaved && (
-          <button onClick={onRemove} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 transition-colors" title="Remove from saved">
+          <button onClick={onRemove} className="rounded-lg p-2 text-brand-900 hover:bg-slate-100 transition-colors" title="Remove from saved">
             <BookmarkCheck className="h-5 w-5" />
           </button>
         )}
@@ -114,7 +104,7 @@ export function JobCard({
       {job.skills.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {job.skills.slice(0, 6).map((skill) => (
-            <span key={skill} className="rounded-md bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-500 border border-slate-200">
+            <span key={skill} className="rounded-md bg-accent-50 px-2 py-0.5 text-xs font-medium text-accent-700 border border-accent-100">
               {skill}
             </span>
           ))}
@@ -125,7 +115,7 @@ export function JobCard({
       )}
 
       {showMatch && match && (
-        <div className="mt-4 rounded-lg bg-slate-50 border border-slate-200 p-3">
+        <div className="mt-4 rounded-lg bg-slate-50 border border-slate-200/80 p-3">
           <div className="flex items-center justify-between gap-2">
             <MatchBadge status={match.status} percentage={match.match_percentage} />
             {match.match_percentage !== null && (
@@ -146,21 +136,21 @@ export function JobCard({
           {match.matching_skills.length > 0 && (
             <div className="mt-2.5">
               <p className="text-xs font-medium text-emerald-700">
-                Matching skills: {match.matching_skills.join(', ')}
+                Matching: {match.matching_skills.join(', ')}
               </p>
             </div>
           )}
           {match.missing_skills.length > 0 && (
             <div className="mt-1">
               <p className="text-xs font-medium text-rose-700">
-                Skills to improve: {match.missing_skills.join(', ')}
+                To improve: {match.missing_skills.join(', ')}
               </p>
             </div>
           )}
         </div>
       )}
 
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 mt-auto">
         <div className="flex items-center gap-2 text-xs text-slate-400 min-w-0">
           <SourceBadge job={job} />
           {formatJobDate(job.application_deadline) && (
@@ -180,7 +170,7 @@ export function JobCard({
               <button
                 onClick={onTrack}
                 disabled={tracking}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200 transition-all hover:bg-slate-50 hover:text-slate-900 disabled:opacity-60 disabled:pointer-events-none"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-300 transition-all hover:bg-slate-50 hover:text-brand-900 disabled:opacity-60 disabled:pointer-events-none"
               >
                 {tracking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ClipboardCheck className="h-3.5 w-3.5" />}
                 {tracking ? 'Tracking…' : 'Track'}
@@ -190,7 +180,7 @@ export function JobCard({
           {onView && (
             <button
               onClick={onView}
-              className="btn-primary text-xs px-3 py-1.5"
+              className="btn-primary text-xs px-3.5 py-1.5"
             >
               View Details
             </button>
@@ -200,7 +190,7 @@ export function JobCard({
               href={applyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-xs px-3 py-1.5"
+              className="btn-primary text-xs px-3.5 py-1.5"
             >
               Apply Now <ExternalLink className="h-3 w-3" />
             </a>

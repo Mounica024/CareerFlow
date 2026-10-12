@@ -83,7 +83,7 @@ export function SettingsPage() {
         {/* Email Integration */}
         <div className="card p-5">
           <div className="flex items-center gap-3 mb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-50 text-accent-700">
               <Mail className="h-5 w-5" />
             </div>
             <div>
@@ -135,7 +135,7 @@ export function SettingsPage() {
               'You confirm or dismiss each detected event — nothing is automatic without your approval.',
             ].map((step, i) => (
               <div key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700">{i + 1}</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-900">{i + 1}</span>
                 {step}
               </div>
             ))}
@@ -158,7 +158,7 @@ export function SettingsPage() {
               {events.map((event) => (
                 <div key={event.id} className="flex items-start justify-between rounded-lg border border-slate-200 p-3">
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${event.confirmed ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'}`}>
+                    <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${event.confirmed ? 'bg-brand-50 text-brand-900' : 'bg-amber-50 text-amber-600'}`}>
                       {event.confirmed ? <CheckCircle2 className="h-4 w-4" /> : <Clock className="h-4 w-4" />}
                     </div>
                     <div className="min-w-0">
@@ -167,13 +167,13 @@ export function SettingsPage() {
                       <div className="mt-1 flex items-center gap-2">
                         <span className="badge bg-slate-100 text-slate-600">{EVENT_LABELS[event.event_type] || event.event_type}</span>
                         <span className="text-xs text-slate-400">{event.source}</span>
-                        {event.confirmed && <span className="text-xs text-emerald-600">Confirmed</span>}
+                        {event.confirmed && <span className="text-xs text-brand-700">Confirmed</span>}
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     {!event.confirmed && (
-                      <button onClick={() => handleConfirm(event.id)} className="btn-ghost text-xs text-emerald-600">
+                      <button onClick={() => handleConfirm(event.id)} className="btn-ghost text-xs text-brand-700">
                         Confirm
                       </button>
                     )}
@@ -200,15 +200,15 @@ export function SettingsPage() {
           </div>
           <div className="space-y-2">
             <div className="flex items-start gap-2 text-sm text-slate-600">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 text-brand-600 shrink-0" />
               Your profile, applications, and preparation data are only visible to you.
             </div>
             <div className="flex items-start gap-2 text-sm text-slate-600">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 text-brand-600 shrink-0" />
               Email access requires explicit OAuth authorization — CareerFlow never accesses your inbox without permission.
             </div>
             <div className="flex items-start gap-2 text-sm text-slate-600">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 text-brand-600 shrink-0" />
               No fake data — all statistics shown are from your actual activity.
             </div>
           </div>
@@ -225,7 +225,7 @@ export function SettingsPage() {
               'Application links direct you to the official application page.',
             ].map((principle, i) => (
               <div key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                <AlertCircle className="mt-0.5 h-4 w-4 text-brand-500 shrink-0" />
+                <AlertCircle className="mt-0.5 h-4 w-4 text-brand-700 shrink-0" />
                 {principle}
               </div>
             ))}

@@ -25,9 +25,9 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 export const STATUS_COLORS: Record<ApplicationStatus, string> = {
   saved: 'bg-slate-100 text-slate-700',
-  applied: 'bg-brand-50 text-brand-700',
+  applied: 'bg-brand-50 text-brand-900',
   assessment: 'bg-amber-50 text-amber-700',
-  technical_interview: 'bg-violet-50 text-violet-700',
+  technical_interview: 'bg-accent-50 text-accent-700',
   hr_interview: 'bg-cyan-50 text-cyan-700',
   offer: 'bg-emerald-50 text-emerald-700',
   rejected: 'bg-rose-50 text-rose-700',

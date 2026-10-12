@@ -34,7 +34,7 @@ export function DashboardPage() {
   const [preparation, setPreparation] = useState<PreparationProgress[]>([]);
   const [recommendedJobs, setRecommendedJobs] = useState<{ job: Job; match: JobMatchResult }[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadingJobs, setLoadingJobs] = useState(false);
+  const [loadingJobs, setLoadingJobs] = useState(true);
 
   useEffect(() => {
     if (!user) return;
@@ -125,10 +125,10 @@ export function DashboardPage() {
   const completedPrep = preparation.filter((p) => p.status === 'completed').length;
 
   const stats = [
-    { label: 'Profile Completion', value: `${completion}%`, icon: UserCircle, color: 'text-brand-600', bg: 'bg-brand-50' },
-    { label: 'Saved Jobs', value: savedApplications.length, icon: Bookmark, color: 'text-violet-600', bg: 'bg-violet-50' },
+    { label: 'Profile Completion', value: `${completion}%`, icon: UserCircle, color: 'text-brand-900', bg: 'bg-brand-50' },
+    { label: 'Saved Jobs', value: savedApplications.length, icon: Bookmark, color: 'text-accent-700', bg: 'bg-accent-50' },
     { label: 'Active Applications', value: activeApplications.length, icon: ClipboardList, color: 'text-amber-600', bg: 'bg-amber-50' },
-    { label: 'Prep Completed', value: completedPrep, icon: GraduationCap, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+    { label: 'Prep Completed', value: completedPrep, icon: GraduationCap, color: 'text-brand-700', bg: 'bg-brand-100' },
   ];
 
   return (
@@ -166,7 +166,7 @@ export function DashboardPage() {
             </Link>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${completion}%` }} />
+            <div className="h-full rounded-full bg-brand-900 transition-all" style={{ width: `${completion}%` }} />
           </div>
         </div>
       )}
@@ -176,10 +176,10 @@ export function DashboardPage() {
         <div className="card mt-6 p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-brand-600" />
+              <Sparkles className="h-5 w-5 text-accent-600" />
               <h3 className="font-semibold text-slate-900">Recommended Jobs for You</h3>
             </div>
-            <Link to="/app/jobs" className="text-xs text-brand-600 font-medium hover:text-brand-700">
+            <Link to="/app/jobs" className="text-xs text-brand-700 font-medium hover:text-brand-900">
               Find more
             </Link>
           </div>
@@ -193,7 +193,7 @@ export function DashboardPage() {
                 <Link
                   key={job.id}
                   to="/app/jobs"
-                  className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2.5 transition-all hover:shadow-md hover:border-brand-200"
+                  className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2.5 transition-all hover:shadow-card hover:border-brand-200"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 border border-slate-200">
@@ -235,7 +235,7 @@ export function DashboardPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Active Applications</h3>
-            <Link to="/app/applications" className="text-xs text-brand-600 font-medium hover:text-brand-700">
+            <Link to="/app/applications" className="text-xs text-brand-700 font-medium hover:text-brand-900">
               View all
             </Link>
           </div>
@@ -265,7 +265,7 @@ export function DashboardPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Saved Jobs</h3>
-            <Link to="/app/saved" className="text-xs text-brand-600 font-medium hover:text-brand-700">
+            <Link to="/app/saved" className="text-xs text-brand-700 font-medium hover:text-brand-900">
               View all
             </Link>
           </div>
@@ -294,7 +294,7 @@ export function DashboardPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Recruitment Updates</h3>
-            <Link to="/app/settings" className="text-xs text-brand-600 font-medium hover:text-brand-700">
+            <Link to="/app/settings" className="text-xs text-brand-700 font-medium hover:text-brand-900">
               Settings
             </Link>
           </div>
@@ -309,7 +309,7 @@ export function DashboardPage() {
             <div className="space-y-2">
               {upcomingEvents.map((event) => (
                 <div key={event.id} className="flex items-start gap-3 rounded-lg border border-slate-200 px-3 py-2.5">
-                  <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+                  <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600 border border-amber-100">
                     <Clock className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0">
@@ -326,7 +326,7 @@ export function DashboardPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-900">Preparation Progress</h3>
-            <Link to="/app/preparation" className="text-xs text-brand-600 font-medium hover:text-brand-700">
+            <Link to="/app/preparation" className="text-xs text-brand-700 font-medium hover:text-brand-900">
               View all
             </Link>
           </div>
@@ -343,7 +343,7 @@ export function DashboardPage() {
                 <div key={prep.id} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2.5">
                   <div className="flex items-center gap-2 min-w-0">
                     {prep.status === 'completed' ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />
                     ) : (
                       <div className="h-4 w-4 rounded-full border-2 border-amber-400 shrink-0" />
                     )}
@@ -370,9 +370,9 @@ export function DashboardPage() {
             <Link
               key={action.to}
               to={action.to}
-              className="card flex items-center gap-3 p-4 transition-all hover:shadow-md hover:border-brand-200"
+              className="card flex items-center gap-3 p-4 transition-all hover:shadow-card hover:border-brand-200"
             >
-              <action.icon className="h-5 w-5 text-brand-600" />
+              <action.icon className="h-5 w-5 text-brand-900" />
               <span className="text-sm font-medium text-slate-700">{action.label}</span>
             </Link>
           ))}
