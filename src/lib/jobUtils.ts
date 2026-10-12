@@ -37,12 +37,49 @@ export function normalizeLocation(value: unknown): string | null {
  */
 export function cleanDescription(desc: string | undefined | null): string {
   if (!desc) return '';
-  return desc
+  let text = desc
+    // Remove HTML tags and SVG content that leaked through as raw text
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<[^>]*>/g, ' ')
+    // Remove common aggregator/provider noise patterns
+    .replace(/(?:^|\n)\s*(?:cookie|privacy|gdpr|we use cookies)[^\n]*(?:\n|$)/gi, '\n')
+    .replace(/(?:^|\n)\s*(?:sign in|sign up|log in|register|create (?:an )?account|forgot password)[^\n]*(?:\n|$)/gi, '\n')
+    .replace(/(?:^|\n)\s*(?:email alert|job alert|get alert|subscribe|set up alert)[^\n]*(?:\n|$)/gi, '\n')
+    .replace(/(?:^|\n)\s*(?:similar jobs|related jobs|people also viewed|jobs near you)[^\n]*(?:\n|$)/gi, '\n')
+    // Remove salary comparison tables / blocks
+    .replace(/(?:^|\n)\s*(?:salary (?:comparison|guide|range)|average salary|median salary)[^\n]*(?:\n|$)/gi, '\n')
+    // Normalize whitespace
     .replace(/\r\n/g, '\n')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/[ \t]{2,}/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
     .trim();
+  // Final trim of any leading noise lines that survived
+  text = text.replace(/^\s*(?:home|about|contact|menu|search)\s*\n/i, '').trim();
+  return text;
+}
+
+/**
+ * Returns a valid application URL for the job, or null if none exists.
+ * Used to determine whether to show "Apply Now".
+ */
+export function getApplyUrl(job: Job): string | null {
+  if (isValidUrl(job.application_url)) return job.application_url as string;
+  return null;
+}
+
+/**
+ * Returns a valid source URL for viewing the original posting, or null.
+ */
+export function getSourceUrl(job: Job): string | null {
+  if (isValidUrl(job.source_url) && job.source_url !== job.application_url) return job.source_url as string;
+  return null;
 }
 
 /**

@@ -34,7 +34,7 @@ export function WorkArrangementBadge({ arrangement }: { arrangement: WorkArrange
     on_site: 'On-site',
     hybrid: 'Hybrid',
   };
-  return <span className="badge bg-brand-50 text-brand-700">{labels[arrangement]}</span>;
+  return <span className="badge bg-slate-100 text-slate-600">{labels[arrangement]}</span>;
 }
 
 export function ExperienceLevelBadge({ level }: { level: ExperienceLevel }) {
@@ -47,5 +47,5 @@ export function ExperienceLevelBadge({ level }: { level: ExperienceLevel }) {
     lead: 'Lead',
     not_specified: '',
   };
-  return <span className="badge bg-violet-50 text-violet-700">{labels[level]}</span>;
+  return <span className="badge bg-slate-100 text-slate-600">{labels[level]}</span>;
 }
