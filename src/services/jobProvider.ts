@@ -507,6 +507,7 @@ const providers: JobProvider[] = [
   new LeverJobProvider(),
   new GreenhouseJobProvider(),
   new AshbyJobProvider(),
+  new SmartRecruitersJobProvider(),
 ];
 
 export const jobProvider: JobProvider = new JobAggregator(providers);

@@ -61,8 +61,8 @@ export function FindJobsPage() {
       const apps = await applicationsService.list(user.id);
       setSavedIds(new Set(apps.filter((a) => a.status === 'saved').map((a) => a.job_id)));
       setTrackedIds(new Set(apps.map((a) => a.job_id)));
-    } catch {
-      // silent
+    } catch (err) {
+      console.error('Could not load your saved and tracked jobs:', err);
     }
   }, [user]);
 
@@ -156,14 +156,22 @@ export function FindJobsPage() {
         setHasMore(false);
         setTotal(0);
       } else {
-        const newJobs = resetPage ? result.jobs : [...jobs, ...result.jobs.filter((j) => !jobs.some((existing) => existing.id === j.id))];
-        setJobs(newJobs);
+        setJobs((prevJobs) => {
+          if (resetPage) return result.jobs;
+          const existingIds = new Set(prevJobs.map((j) => j.id));
+          const fresh = result.jobs.filter((j) => !existingIds.has(j.id));
+          return [...prevJobs, ...fresh];
+        });
         setHasMore(result.has_more);
         setTotal(result.total);
       }
-    } catch {
-      setError('Something went wrong while searching. Please try again.');
-      setJobs([]);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? `Something went wrong while searching: ${err.message}`
+          : 'Something went wrong while searching. Please try again.'
+      );
+      if (resetPage) setJobs([]);
     } finally {
       setLoading(false);
       setLoadingMore(false);
@@ -210,12 +218,15 @@ export function FindJobsPage() {
       setToast({ msg: 'You must be signed in to track a job.', type: 'error' });
       return;
     }
-    if (trackedIds.has(job.id)) return;
+    if (trackedIds.has(job.id) || trackingJobId) return;
     setTrackingJobId(job.id);
     try {
-      await applicationsService.create(user.id, job, 'applied');
+      const application = await applicationsService.create(user.id, job, 'applied');
+      if (application.status !== 'applied') {
+        await applicationsService.updateStatus(application.id, 'applied');
+      }
       setTrackedIds((prev) => new Set(prev).add(job.id));
-      setToast({ msg: 'Application tracked successfully.', type: 'success' });
+      setToast({ msg: 'Application tracked successfully. Please confirm you have submitted it on the application page.', type: 'success' });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Failed to track job.';
       setToast({ msg, type: 'error' });

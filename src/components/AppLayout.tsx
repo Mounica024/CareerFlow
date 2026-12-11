@@ -12,10 +12,12 @@ import {
   Menu,
   X,
   Briefcase,
+  AlertCircle,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useProfile } from '@/context/ProfileContext';
 import { ProfileSetupModal } from '@/components/ProfileSetupModal';
+import { ResumeUploadModal } from '@/components/ResumeUploadModal';
 
 const navItems = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -29,7 +31,7 @@ const navItems = [
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { signOut } = useAuth();
-  const { profile, needsSetup, setNeedsSetup } = useProfile();
+  const { profile, loading, loadError, needsSetup, setNeedsSetup, needsResume, setNeedsResume } = useProfile();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -118,13 +120,25 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </header>
 
         <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
+          <div className="mx-auto max-w-6xl">
+            {loadError && (
+              <div className="mb-4 flex items-start gap-2 rounded-lg bg-error-50 border border-error-200 px-3 py-2.5 text-sm text-error-700">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{loadError}</span>
+              </div>
+            )}
+            {children}
+          </div>
         </main>
       </div>
 
       <ProfileSetupModal
-        open={needsSetup}
+        open={needsSetup && !needsResume}
         onClose={() => setNeedsSetup(false)}
+      />
+      <ResumeUploadModal
+        open={!loading && !loadError && needsResume}
+        onClose={() => setNeedsResume(false)}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ClipboardList, ExternalLink, Trash2, Clock, ChevronRight } from 'lucide-react';
+import { ClipboardList, ExternalLink, Trash2, Clock, ChevronRight, AlertCircle, Bell, StickyNote, ShieldCheck, User as UserIcon } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useProfile } from '@/context/ProfileContext';
 import { applicationsService, APPLICATION_STATUSES, STATUS_LABELS, STATUS_COLORS } from '@/services/applicationsService';
@@ -21,14 +21,26 @@ export function ApplicationsPage() {
   const [view, setView] = useState<'board' | 'list'>('board');
   const [jobDetailsJob, setJobDetailsJob] = useState<Job | null>(null);
   const [jobDetailsMatch, setJobDetailsMatch] = useState<JobMatchResult | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [notes, setNotes] = useState('');
+  const [reminderAt, setReminderAt] = useState('');
+  const [reminderNote, setReminderNote] = useState('');
+  const [savingDetails, setSavingDetails] = useState(false);
+  const [detailsSaved, setDetailsSaved] = useState(false);
 
   const load = useCallback(async () => {
     if (!user) return;
     try {
       const apps = await applicationsService.list(user.id);
       setApplications(apps);
-    } catch {
-      // silent
+      setLoadError(null);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error
+          ? `Could not load your applications: ${err.message}`
+          : 'Could not load your applications. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
@@ -38,38 +50,83 @@ export function ApplicationsPage() {
     load();
   }, [load]);
 
-  const handleStatusChange = async (appId: string, status: ApplicationStatus) => {
+  const handleStatusChange = async (appId: string, status: ApplicationStatus, source: 'user' | 'employer_verified' = 'user') => {
+    setActionError(null);
     try {
-      await applicationsService.updateStatus(appId, status);
+      await applicationsService.updateStatus(appId, status, source);
       await load();
       if (selectedApp?.id === appId) {
-        setSelectedApp((prev) => prev ? { ...prev, status } : null);
+        setSelectedApp((prev) => prev ? { ...prev, status, status_source: source } : null);
       }
-    } catch {
-      // keep current state on error
+    } catch (err) {
+      setActionError(
+        err instanceof Error
+          ? `Could not update the status: ${err.message}`
+          : 'Could not update the status. Please try again.'
+      );
     }
   };
 
   const handleDelete = async (appId: string) => {
+    if (!window.confirm('Remove this application and its timeline? This cannot be undone.')) return;
+    setActionError(null);
     try {
       await applicationsService.remove(appId);
       setApplications((prev) => prev.filter((a) => a.id !== appId));
       setSelectedApp(null);
-    } catch {
-      // keep current state on error
+    } catch (err) {
+      setActionError(
+        err instanceof Error
+          ? `Could not remove the application: ${err.message}`
+          : 'Could not remove the application. Please try again.'
+      );
     }
   };
 
   const openDetail = async (app: Application) => {
     setSelectedApp(app);
+    setNotes(app.notes || '');
+    setReminderAt(app.reminder_at ? new Date(app.reminder_at).toISOString().slice(0, 16) : '');
+    setReminderNote(app.reminder_note || '');
+    setDetailsSaved(false);
+    setActionError(null);
     setEventsLoading(true);
     try {
       const evts = await applicationsService.getEvents(app.id);
       setEvents(evts);
-    } catch {
+    } catch (err) {
       setEvents([]);
+      setActionError(
+        err instanceof Error ? `Could not load the timeline: ${err.message}` : 'Could not load the timeline.'
+      );
     } finally {
       setEventsLoading(false);
+    }
+  };
+
+  const handleSaveDetails = async () => {
+    if (!selectedApp) return;
+    setSavingDetails(true);
+    setActionError(null);
+    setDetailsSaved(false);
+    try {
+      const updated = await applicationsService.updateDetails(selectedApp.id, {
+        notes,
+        reminder_at: reminderAt ? new Date(reminderAt).toISOString() : null,
+        reminder_note: reminderNote,
+      });
+      setSelectedApp((prev) => (prev ? { ...prev, ...updated } : null));
+      setApplications((prev) => prev.map((a) => (a.id === updated.id ? { ...a, ...updated } : a)));
+      setDetailsSaved(true);
+      setTimeout(() => setDetailsSaved(false), 3000);
+    } catch (err) {
+      setActionError(
+        err instanceof Error
+          ? `Could not save notes and reminders: ${err.message}`
+          : 'Could not save notes and reminders. Please try again.'
+      );
+    } finally {
+      setSavingDetails(false);
     }
   };
 
@@ -88,6 +145,20 @@ export function ApplicationsPage() {
     );
   }
 
+  if (loadError) {
+    return (
+      <div className="animate-fade-in">
+        <PageHeader title="Applications" subtitle="Track every application stage." />
+        <div className="flex flex-col items-center justify-center rounded-xl border border-error-200 bg-error-50 px-6 py-12 text-center">
+          <AlertCircle className="h-10 w-10 text-error-500" />
+          <h3 className="mt-4 text-base font-semibold text-slate-900">Could not load your applications</h3>
+          <p className="mt-1.5 max-w-sm text-sm text-slate-500">{loadError}</p>
+          <button onClick={load} className="btn-primary mt-5">Try again</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="animate-fade-in">
       <PageHeader
@@ -102,6 +173,13 @@ export function ApplicationsPage() {
           )
         }
       />
+
+      {actionError && (
+        <div className="mb-4 flex items-start gap-2 rounded-lg bg-error-50 border border-error-200 px-3 py-2.5 text-sm text-error-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{actionError}</span>
+        </div>
+      )}
 
       {applications.length === 0 ? (
         <EmptyState
@@ -134,6 +212,12 @@ export function ApplicationsPage() {
                           <p className="mt-2 text-xs text-slate-400 flex items-center gap-1">
                             <Clock className="h-3 w-3" />
                             Applied {new Date(app.applied_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                          </p>
+                        )}
+                        {app.reminder_at && new Date(app.reminder_at).getTime() > Date.now() && (
+                          <p className="mt-1 text-xs text-amber-600 flex items-center gap-1">
+                            <Bell className="h-3 w-3" />
+                            Reminder {new Date(app.reminder_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                           </p>
                         )}
                       </button>
@@ -214,6 +298,65 @@ export function ApplicationsPage() {
                   </button>
                 ))}
               </div>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
+                {selectedApp.status_source === 'employer_verified' ? (
+                  <><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Current status confirmed by employer update</>
+                ) : (
+                  <><UserIcon className="h-3.5 w-3.5" /> Current status last updated by you</>
+                )}
+              </p>
+              {selectedApp.status_source === 'user' && (
+                <button
+                  type="button"
+                  onClick={() => handleStatusChange(selectedApp.id, selectedApp.status, 'employer_verified')}
+                  className="mt-1.5 text-xs font-medium text-brand-700 hover:text-brand-900"
+                >
+                  Mark current status as employer-confirmed
+                </button>
+              )}
+            </div>
+
+            {/* Notes & reminder */}
+            <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+              <h4 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                <StickyNote className="h-4 w-4" /> Notes
+              </h4>
+              <textarea
+                className="input-field"
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="e.g. Recruiter call went well — follow up next week"
+              />
+              <h4 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                <Bell className="h-4 w-4" /> Reminder
+              </h4>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <input
+                  type="datetime-local"
+                  className="input-field"
+                  value={reminderAt}
+                  onChange={(e) => setReminderAt(e.target.value)}
+                />
+                <input
+                  className="input-field"
+                  value={reminderNote}
+                  onChange={(e) => setReminderNote(e.target.value)}
+                  placeholder="What is the reminder about?"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={handleSaveDetails} disabled={savingDetails} className="btn-primary text-xs">
+                  {savingDetails ? 'Saving…' : 'Save notes & reminder'}
+                </button>
+                {detailsSaved && <span className="text-xs font-medium text-emerald-600">Saved</span>}
+              </div>
+              {selectedApp.reminder_at && (
+                <p className="text-xs text-slate-500">
+                  Reminder set for {new Date(selectedApp.reminder_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+                  {selectedApp.reminder_note ? ` — ${selectedApp.reminder_note}` : ''}
+                </p>
+              )}
             </div>
 
             {/* Timeline */}

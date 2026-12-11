@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { Application, ApplicationEvent, ApplicationStatus, Job } from '@/types';
+import type { Application, ApplicationEvent, ApplicationStatus, Job, StatusSource } from '@/types';
 
 export const APPLICATION_STATUSES: ApplicationStatus[] = [
   'saved',
@@ -38,7 +38,11 @@ export interface ApplicationsService {
   list(userId: string): Promise<Application[]>;
   create(userId: string, job: Job, status?: ApplicationStatus): Promise<Application>;
   exists(userId: string, jobId: string): Promise<boolean>;
-  updateStatus(applicationId: string, status: ApplicationStatus): Promise<Application>;
+  updateStatus(applicationId: string, status: ApplicationStatus, source?: StatusSource): Promise<Application>;
+  updateDetails(
+    applicationId: string,
+    data: { notes?: string; reminder_at?: string | null; reminder_note?: string }
+  ): Promise<Application>;
   remove(applicationId: string): Promise<void>;
   addEvent(applicationId: string, eventType: string, title: string, description?: string): Promise<ApplicationEvent>;
   getEvents(applicationId: string): Promise<ApplicationEvent[]>;
@@ -114,13 +118,20 @@ class SupabaseApplicationsService implements ApplicationsService {
     return !!data;
   }
 
-  async updateStatus(applicationId: string, status: ApplicationStatus): Promise<Application> {
+  async updateStatus(
+    applicationId: string,
+    status: ApplicationStatus,
+    source: StatusSource = 'user'
+  ): Promise<Application> {
+    const now = new Date().toISOString();
     const { data, error } = await supabase
       .from('applications')
       .update({
         status,
-        updated_at: new Date().toISOString(),
-        applied_at: status === 'applied' ? new Date().toISOString() : undefined,
+        status_source: source,
+        status_updated_at: now,
+        updated_at: now,
+        applied_at: status === 'applied' ? now : undefined,
       })
       .eq('id', applicationId)
       .select()
@@ -129,9 +140,34 @@ class SupabaseApplicationsService implements ApplicationsService {
     if (error) throw error;
     const application = data as Application;
 
-    await this.addEvent(applicationId, 'status_change', `Moved to ${STATUS_LABELS[status]}`, '');
+    await this.addEvent(
+      applicationId,
+      'status_change',
+      `Moved to ${STATUS_LABELS[status]}`,
+      source === 'employer_verified' ? 'Confirmed by employer update' : 'Updated by you'
+    );
 
     return application;
+  }
+
+  async updateDetails(
+    applicationId: string,
+    data: { notes?: string; reminder_at?: string | null; reminder_note?: string }
+  ): Promise<Application> {
+    const updateData: Record<string, unknown> = { updated_at: new Date().toISOString() };
+    if (data.notes !== undefined) updateData.notes = data.notes;
+    if (data.reminder_at !== undefined) updateData.reminder_at = data.reminder_at;
+    if (data.reminder_note !== undefined) updateData.reminder_note = data.reminder_note;
+
+    const { data: result, error } = await supabase
+      .from('applications')
+      .update(updateData)
+      .eq('id', applicationId)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return result as Application;
   }
 
   async remove(applicationId: string): Promise<void> {

@@ -12,3 +12,6 @@ verify_jwt = true
 
 [functions.ashby-search]
 verify_jwt = true
+
+[functions.parse-resume]
+verify_jwt = true

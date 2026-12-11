@@ -39,6 +39,10 @@ export type PreparationCategory =
 
 export type PreparationStatus = 'not_started' | 'in_progress' | 'completed';
 
+export type ResumeParseStatus = 'none' | 'parsing' | 'completed' | 'failed';
+
+export type StatusSource = 'user' | 'employer_verified';
+
 // ============ Profile ============
 
 export interface Certification {
@@ -79,6 +83,11 @@ export interface Profile {
   projects: Project[];
   experience: ExperienceEntry[];
   resume_url?: string;
+  resume_file_name?: string;
+  resume_file_size?: number | null;
+  resume_parsed_at?: string | null;
+  resume_parse_status?: ResumeParseStatus;
+  resume_parse_error?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -155,6 +164,11 @@ export interface Application {
   job_id: string;
   job_data: Job;
   status: ApplicationStatus;
+  status_source?: StatusSource;
+  status_updated_at?: string | null;
+  notes?: string;
+  reminder_at?: string | null;
+  reminder_note?: string;
   applied_at: string | null;
   created_at: string;
   updated_at: string;
